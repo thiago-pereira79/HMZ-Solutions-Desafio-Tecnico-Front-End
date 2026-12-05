@@ -7,20 +7,18 @@ on:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
+    name: Build application
     runs-on: ubuntu-latest
-
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
       - name: Checkout repository
@@ -37,6 +35,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v6
+
       - name: Build application
         env:
           VITE_REQRES_API_KEY: ${{ secrets.VITE_REQRES_API_KEY }}
@@ -44,14 +45,24 @@ jobs:
           pnpm exec tsc -b
           pnpm exec vite build --base=/HMZ-Solutions-Desafio-Tecnico-Front-End/
 
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v6
-
       - name: Upload production build
         uses: actions/upload-pages-artifact@v5
         with:
+          name: github-pages
           path: ./dist
 
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
       - name: Deploy application
         id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages
