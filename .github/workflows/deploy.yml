@@ -38,6 +38,8 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build application
+        env:
+          VITE_REQRES_API_KEY: ${{ secrets.VITE_REQRES_API_KEY }}
         run: |
           pnpm exec tsc -b
           pnpm exec vite build --base=/HMZ-Solutions-Desafio-Tecnico-Front-End/
