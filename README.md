@@ -6,8 +6,6 @@ Aplicação web responsiva de gerenciamento de usuários, desenvolvida para o de
 
 A aplicação publicada pode ser acessada diretamente, sem instalação local:
 
-[![Acessar aplicação](https://img.shields.io/badge/Acessar%20aplica%C3%A7%C3%A3o-2563EB?style=for-the-badge&logo=github&logoColor=white)](https://thiago-pereira79.github.io/HMZ-Solutions-Desafio-Tecnico-Front-End/#/login)
-
 [https://thiago-pereira79.github.io/HMZ-Solutions-Desafio-Tecnico-Front-End/#/login](https://thiago-pereira79.github.io/HMZ-Solutions-Desafio-Tecnico-Front-End/#/login)
 
 Credenciais públicas exclusivamente demonstrativas:
@@ -171,4 +169,4 @@ O workflow publica o build; lint e testes não fazem parte dos passos definidos 
 
 ## Autor
 
-**Thiago Pereira** · [GitHub](https://github.com/thiago-pereira79)
+Desenvolvido por **Thiago Pereira**.
